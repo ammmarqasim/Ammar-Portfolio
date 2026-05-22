@@ -1,0 +1,274 @@
+.page {
+  padding: 80px 40px;
+  background: #0f172a;
+  color: #fff;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 20px;;
+}
+
+.label {
+  color: #38bdf8;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.title em {
+  color: #38bdf8;
+  font-style: normal;
+}
+
+.subtitle {
+  color: #94a3b8;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+/* ── Left ── */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 30px;;
+}
+
+/* Photo */
+.photoBox {
+  position: relative;        /* VERY IMPORTANT (for fill) */
+  width: 80%;
+  height: 400px;             /* height dena compulsory hai */
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1e293b;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.4s ease;
+}
+
+/* Image */
+.profileImg {
+ object-fit: contain; /* image crop properly */
+  transition: transform 0.4s ease;
+}
+
+/* Hover effect 🔥 */
+.photoBox:hover .profileImg {
+  transform: scale(1.1);
+}
+
+/* Location badge */
+.photoBadge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(56, 189, 248, 0.9);
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Glow effect */
+.photoAccent {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: #38bdf8;
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+/* Optional border glow */
+.photoBox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  pointer-events: none;
+}
+/* Bio */
+.bioCard {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.bioText {
+  color: #cbd5f5;
+  margin-bottom: 10px;
+}
+
+/* Stats */
+.statsRow {
+  display: flex;
+  gap: 10px;
+}
+
+.statBox {
+  flex: 1;
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.statNum {
+  font-size: 20px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ── Right ── */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* Section */
+.sectionTitle {
+  font-size: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionLine {
+  width: 4px;
+  height: 20px;
+  background: #38bdf8;
+}
+
+/* Skills */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skillGroup {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.skillCat {
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background: #334155;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: #334155;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timelineItem {
+  display: flex;
+  gap: 15px;
+  position: relative;
+}
+
+.timelineDot {
+  width: 10px;
+  height: 10px;
+  background: #38bdf8;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.timelineYear {
+  font-size: 12px;
+  color: #94a3b8;
+  min-width: 90px;
+}
+
+.timelineBody {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  flex: 1;
+}
+
+.expRole {
+  font-weight: bold;
+}
+
+.expCompany {
+  font-size: 12px;
+  color: #38bdf8;
+}
+
+.expDesc {
+  font-size: 14px;
+  color: #cbd5f5;
+}
+.percentBadge {
+  background: #0ea5e9;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
