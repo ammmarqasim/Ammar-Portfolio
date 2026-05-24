@@ -25,10 +25,9 @@ export default function Contact() {
 
           {[
             { icon: '✉', label: 'Email', value: 'ammarsayyed003@gmail.com.com' },
-            { icon: '', label: 'Contact No', value: '6387378577',},
-             { icon: '', label: 'Github Id', value: '  https://github.com/ammmarqasim',},
-               { icon: '', label: 'Linkedln Id', value: ' https://www.linkedin.com/in/ammar-qasim?utm_source=share_via&utm_content=profile&utm_medium=member_android',},
             { icon: '📍', label: 'Location', value: 'Kanpur, UP',},
+             { icon: '', label: 'Contact No', value: '6387378577',},
+             
             { icon: '⬡', label: 'Status', value: 'Open to work' },
           ].map((item) => (
             <div key={item.label} className={styles.infoItem}>

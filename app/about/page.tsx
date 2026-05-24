@@ -24,7 +24,7 @@ const skills = [
   { cat: 'Database', items: ['MongoDB','PHP','SQL' ] },
   { cat: 'Tools', items: ['Power BI', 'Git','Githup','Postman', 'VS Code ', 'Vercel','Hostinger','Rest API','Figma','Canva'],   },
   { cat: 'Language ', items: ['C++', 'Python',],   },
-   { cat: 'Operating System ', items: ['Windows', 'Linux',],   },
+   { cat: 'Operating System ', items: ['Window', 'Linux',],   },
 
 
   
@@ -88,7 +88,7 @@ export default function About() {
         <div className={styles.left}>
            <div className={styles.photoBox}>
        <Image
-    src="/img4.png"
+    src="/img10.png"
     alt="Aakib"
     fill
     className={styles.profileImg}
@@ -180,7 +180,7 @@ export default function About() {
             <div>
               <h3>Certifications</h3>
               <h5>• Internshala Certification in Web Development with AI (2025)</h5>
-              <h5>• Best Project Award in Final year</h5>
+              <h5>• Best Award in Final year Project </h5>
             </div>
             <div>
               <h3>Leadership & Volunteering</h3>

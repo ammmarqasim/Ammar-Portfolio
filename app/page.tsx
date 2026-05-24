@@ -99,15 +99,15 @@ export default function Home() {
           {[
             {
               title: "Web-Develoment ",
-              desc: "React + Next.js + Node + MongoDB full stack projects"
+              desc: "React + Next.js + Node.js + MongoDB "
             },
             {
               title: "AI-ML",
-              desc: "NumPY, Pandas,Keras,Tensorflow,CNN,RNN,GRU,Transformer, Open CV"
+              desc: "Deep Learning,CNN ,Fall Detection"
             },
             {
               title: "Robotics",
-              desc: "Simulation,Franka Emica,Ros2,Ark Framework,Computer Vision"
+              desc: "ROS2,ARK Framework,Robot Operting System,Autonomous"
             },
            
             

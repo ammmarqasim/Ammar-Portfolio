@@ -3,22 +3,22 @@ import { useState } from 'react'
 import Image from 'next/image'
 import styles from './projects.module.css'
 
-type Category = 'AI/ML' | 'Web Development' | 'Robotics'
-
+/* ================= TYPES ================= */
 interface Project {
   title: string
   desc: string
   tech: string[]
   images: string[]
-  category: Category
+  category: 'ai-ml' | 'web-development' | 'robotics'
 }
 
+/* ================= DATA ================= */
 const projects: Project[] = [
   {
     title: 'Fruits Import Export',
     desc: 'Fruits Import Export system.',
     tech: ['MERN STACK'],
-    category: 'Web Development',
+    category: 'web-development',
     images: [
       '/projectimg/Fruits/img7.png',
       '/projectimg/Fruits/img1.png',
@@ -33,9 +33,9 @@ const projects: Project[] = [
   },
   {
     title: 'Fruits-Import-Export Host',
-    desc: 'Fruits.',
+    desc: 'Fruits hosted version.',
     tech: ['MERN STACK'],
-    category: 'Web Development',
+    category: 'web-development',
     images: [
       '/projectimg/fruitshostimg/img1.png',
       '/projectimg/fruitshostimg/img2.png',
@@ -47,9 +47,9 @@ const projects: Project[] = [
   },
   {
     title: 'Z-Desk',
-    desc: 'Z-Desk.',
+    desc: 'Z-Desk helpdesk system.',
     tech: ['MERN STACK'],
-    category: 'Web Development',
+    category: 'web-development',
     images: [
       '/projectimg/Z-desk/img1.png',
       '/projectimg/Z-desk/img2.png',
@@ -61,109 +61,137 @@ const projects: Project[] = [
       '/projectimg/Z-desk/img8.png',
     ],
   },
-  // AI/ML project add karo yahan:
-  // { title: '...', desc: '...', tech: ['Python'], category: 'AI/ML', images: [...] },
    {
-    title: 'Human Activity Dectection With WIFI Singnal Using Deep Learning ',
-    desc: 'Tri Modelities dataset ,Transformer model,federated learning,MAML  ',
-    tech: ['Deep Learning'],
-    category: 'AI/ML',
+    title: 'Deep Learning',
+    desc: '',
+    tech: ['CNN,Fall Detection,Wifi CSI, Multi-Model Comparison'],
+    category: 'ai-ml',
     images: [
       '/projectimg/aiml/img1.png',
-       '/projectimg/aiml/img2.png',
-        '/projectimg/aiml/img3.png',
-         '/projectimg/aiml/img4.png',
-            '/projectimg/aiml/img5.png',
-               '/projectimg/aiml/img7.jpeg',
+      '/projectimg/aiml/img2.png',
+      '/projectimg/aiml/img3.png',
+      '/projectimg/aiml/img4.png',
+      '/projectimg/aiml/img5.png',
+      '/projectimg/aiml/img7.jpeg',
      
     ],
   },
-
-  {
-    title: 'Multi Models Comparing Based On CNN ',
-    desc: 'Restnet Densenet,Simple CNN,Complex CNN  ',
-    tech: ['Deep Learning'],
-    category: 'AI/ML',
+   {
+    title: 'Deep Learning',
+    desc: '',
+    tech: ['CNN,Fall Detection,Wifi CSI, Multi-Model Comparison'],
+    category: 'ai-ml',
     images: [
-      '/projectimg/aiml/aiml1/img1.png',
-          '/projectimg/aiml/aiml1/img2.png',
+      
+       '/projectimg/aiml/aiml1/img2.png',
        '/projectimg/aiml/aiml1/img3.png',
-      
-      
+       '/projectimg/aiml/aiml1/img1.png',
+     
      
     ],
   },
-  // Robotics project add karo yahan:
-  // { title: '...', desc: '...', tech: ['ROS'], category: 'Robotics', images: [...] },
-  {
-    title: 'Frenka emica robotics Arm Simulation ',
-    desc: 'Ark Framework,Python libararies,Ubantu   ',
-    tech: ['robotics'],
-    category: 'Robotics',
+     {
+    title: 'Robotics',
+    desc: '',
+    tech: ['ROS2,ARK Framework,Robot Operting System,Autonomous'],
+    category: 'robotics',
     images: [
-      '/projectimg/robotics/img1.png',
-       '/projectimg/robotics/img2.png',
+      
+       '/projectimg/robotics/img1.png',
+        '/projectimg/robotics/img2.png',
          '/projectimg/robotics/img3.png',
-            '/projectimg/robotics/img4.png',
+          '/projectimg/robotics/img3.png',
+           '/projectimg/robotics/img4.png',
             '/projectimg/robotics/img5.png',
-            '/projectimg/robotics/img6.png',
-
-          
+             '/projectimg/robotics/img6.png',
       
-      
+     
      
     ],
   },
+  
+ 
+
+ 
+
+  
 ]
 
-const CATEGORIES: Category[] = ['AI/ML', 'Web Development', 'Robotics']
+/* ================= FILTER CONFIG ================= */
+type FilterKey = 'all' | 'ai-ml' | 'web-development' | 'robotics'
 
+const filters: { key: FilterKey; label: string }[] = [
+  { key: 'all',              label: 'All Projects'     },
+  { key: 'ai-ml',            label: 'AI / ML'          },
+  { key: 'web-development',  label: 'Web Development'  },
+  { key: 'robotics',         label: 'Robotics'         },
+]
+
+/* ================= PAGE ================= */
 export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState<Category>('Web Development')
-  const filtered = projects.filter((p) => p.category === activeCategory)
+  const [active, setActive] = useState<FilterKey>('all')
+
+  const filtered =
+    active === 'all'
+      ? projects
+      : projects.filter((p) => p.category === active)
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>My <span>Projects</span></h1>
+      <h1 className={styles.title}>
+        My <span>Projects</span>
+      </h1>
 
-      <div className={styles.categoryTabs}>
-        {CATEGORIES.map((cat) => (
+      {/* FILTER TABS */}
+      <div className={styles.filterRow}>
+        {filters.map((f) => (
           <button
-            key={cat}
-            className={`${styles.tabBtn} ${activeCategory === cat ? styles.tabActive : ''}`}
-            onClick={() => setActiveCategory(cat)}
+            key={f.key}
+            className={`${styles.filterBtn} ${active === f.key ? styles.filterActive : ''}`}
+            onClick={() => setActive(f.key)}
           >
-            {cat}
+            {f.label}
           </button>
         ))}
       </div>
 
-      {filtered.length > 0 ? (
-        <div className={styles.grid}>
-          {filtered.map((p, i) => <ProjectCard key={i} project={p} />)}
-        </div>
+      {/* GRID */}
+      {filtered.length === 0 ? (
+        <p className={styles.empty}>No projects in this category yet.</p>
       ) : (
-        <div className={styles.empty}>
-          <p>No projects yet in <strong>{activeCategory}</strong>. Coming soon!</p>
+        <div className={styles.grid}>
+          {filtered.map((p, i) => (
+            <ProjectCard key={i} project={p} />
+          ))}
         </div>
       )}
     </div>
   )
 }
 
+/* ================= CARD ================= */
 function ProjectCard({ project }: { project: Project }) {
   const [index, setIndex] = useState(0)
 
   return (
     <div className={styles.card}>
+      {/* MAIN IMAGE */}
       <div className={styles.imgBox}>
-        <Image src={project.images[index]} alt={project.title} fill className={styles.img} />
+        <Image
+          src={project.images[index]}
+          alt={project.title}
+          fill
+          className={styles.img}
+        />
         <button
           className={styles.nextBtn}
           onClick={() => setIndex((prev) => (prev + 1) % project.images.length)}
-        >➡</button>
+        >
+          ➡
+        </button>
       </div>
 
+      {/* THUMBNAILS */}
       <div className={styles.thumbRow}>
         {project.images.map((img, i) => (
           <div
@@ -176,11 +204,15 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </div>
 
+      {/* CONTENT */}
       <div className={styles.content}>
         <h2>{project.title}</h2>
         <p>{project.desc}</p>
+
         <div className={styles.tech}>
-          {project.tech.map((t, i) => <span key={i}>{t}</span>)}
+          {project.tech.map((t, i) => (
+            <span key={i}>{t}</span>
+          ))}
         </div>
       </div>
     </div>
